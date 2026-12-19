@@ -29,7 +29,7 @@ Try
 ---
 
 
-Erlang interface (replication = 3)
+Erlang interface (n_val = 3, r_val = 1, w_val = 1, see ``config/sys.config``)
 
 ::
 
@@ -37,15 +37,18 @@ Erlang interface (replication = 3)
     ok
 
     2> rclref_client:get(<<"dog">>).
+    {ok,[<<"cat">>]}
+
+    3> rclref_client:get(<<"dog">>, [{r_val, 3}]).
     {ok,[<<"cat">>,<<"cat">>,<<"cat">>]}
 
-    3> rclref_client:list_keys().
+    4> rclref_client:list_keys().
     {ok,[<<"dog">>]}
 
-    4>rclref_client:delete(<<"dog">>).
+    5> rclref_client:delete(<<"dog">>).
     ok
 
-    5> rclref_client:get(<<"dog">>).
+    6> rclref_client:get(<<"dog">>).
     {error,not_found}
 
 
