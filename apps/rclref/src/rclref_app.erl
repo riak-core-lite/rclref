@@ -34,9 +34,9 @@ setup_http_api() ->
 
     {ok, _} =
         cowboy:start_clear(rclref_http_listener,
-                           [{port, HttpPort},
-                            {num_acceptors, HttpAcceptors},
-                            {max_connections, HttpMaxConnections}],
+                           #{socket_opts => [{port, HttpPort}],
+                              num_acceptors => HttpAcceptors,
+                              max_connections => HttpMaxConnections},
                            #{env => #{dispatch => Dispatch}}),
 
     ok.
