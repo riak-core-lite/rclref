@@ -8,7 +8,9 @@ Install Erlang OTP version >= 27
 
 ## rebar3
 
-Install rebar3
+rclref ships `./rebar3` (3.28.1), which the Makefile uses.
+
+Alternatively, `nix develop ./nix` gives a shell with OTP 29 and rebar3.
 
 ## riak_core_lite
 
