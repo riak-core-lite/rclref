@@ -16,7 +16,14 @@ leave_cluster() ->
 
 -spec leave_cluster(node()) -> ok | {error, term()}.
 leave_cluster(Node) ->
-    rpc:call(Node, rclref_cluster_manager, leave_cluster, []).
+    % The leaving node stops itself once handoff is complete, which can
+    % happen before the remote call returns.
+    case rpc:call(Node, rclref_cluster_manager, leave_cluster, []) of
+      {badrpc, nodedown} ->
+          ok;
+      Result ->
+          Result
+    end.
 
 -spec add_nodes_to_cluster([node()]) -> ok | {error, ring_not_ready}.
 add_nodes_to_cluster(Nodes) ->
