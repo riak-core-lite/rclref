@@ -59,9 +59,9 @@ Erlang interface (n_val = 3, r_val = 1, w_val = 1, see ``config/sys.config``)
 
 More information:
 
-* `rclref documentation <https://riak-core-lite.github.io/rclref/>`
-* `Getting Started Guide <https://riak-core-lite.github.io/blog/pages/getting-started/>`
-* `Riak Core Lite Site <https://riak-core-lite.github.io/>`
+* `rclref documentation <https://riak-core-lite.github.io/rclref/>`_
+* `Getting Started Guide <https://riak-core-lite.github.io/blog/pages/getting-started/>`_
+* `Riak Core Lite Site <https://riak-core-lite.github.io/>`_
 
 License
 -------
