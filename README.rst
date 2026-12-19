@@ -4,6 +4,11 @@ rclref
 A reference implementation of a distributed key-value store using riak_core_lite.
 More information on this project is provided `here <https://wattlebirdaz.github.io/rclref>`_.
 
+Requirements
+------------
+
+Erlang/OTP 27 or later. ``nix develop ./nix`` gives a shell with OTP 29 and rebar3.
+
 Build
 -----
 
