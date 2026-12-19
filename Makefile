@@ -44,7 +44,7 @@ format:
 	$(REBAR) format
 
 ct: 
-	$(REBAR) ct --sname test
+	$(REBAR) ct --name test@127.0.0.1
 
 devrel: devrel1 devrel2 devrel3
 
