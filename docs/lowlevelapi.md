@@ -1,7 +1,7 @@
 # Low Level API
 
 !!! Warning
-    Please check out the [repository](https://github.com/wattlebirdaz/rclref) for the latest code.
+    Please check out the [repository](https://github.com/riak-core-lite/rclref) for the latest code.
 
 
 
@@ -125,4 +125,4 @@ Tombstones will be deleted from the backend by reap_tombs. This function should 
 
 
 !!! Note
-    The code for the lowlevelapi lies [here](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref.erl).
+    The code for the lowlevelapi lies [here](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref.erl).

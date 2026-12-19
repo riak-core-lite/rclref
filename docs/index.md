@@ -6,7 +6,7 @@ riak_core is a distributed systems framework that is based on the Dynamo-Style a
 **rclref** is a reference implementation of a key-value store built on riak_core_lite. rclref was created as part of Google Summer of Code 2020 with the aim of exercising various APIs of riak_core_lite with documented support. This implementation can also be used for detecting regressions and serve as a starting point to try new ideas and show how different parts of riak_core_lite are used in practice.
 
 !!! Tip
-Updated version of the code is [here](https://github.com/wattlebirdaz/rclref).
+Updated version of the code is [here](https://github.com/riak-core-lite/rclref).
 
 # Summary
 

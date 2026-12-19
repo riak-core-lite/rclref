@@ -4,7 +4,7 @@ This page provides an overview of how Http API is implemented in rclref.
 Http API is implemented using the cowboy library. Check [`here`](https://github.com/ninenines/cowboy) for details of cowboy.
 
 !!! Warning
-    Please check out the [repository](https://github.com/wattlebirdaz/rclref) for the latest code.
+    Please check out the [repository](https://github.com/riak-core-lite/rclref) for the latest code.
 
 
 !!! Note
@@ -12,7 +12,7 @@ Http API is implemented using the cowboy library. Check [`here`](https://github.
     
 ## Starting Http Server
 
-To start the http server on starting the application, add the following function in the [`rclref_app.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_app.erl) and call it inside `rclref_app:start/2`.
+To start the http server on starting the application, add the following function in the [`rclref_app.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_app.erl) and call it inside `rclref_app:start/2`.
 
 ```erlang
 setup_http_api() ->
@@ -36,7 +36,7 @@ setup_http_api() ->
 
 ## Writing the handler
 
-The handler for http request is defined in [`rclref_http_handler`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_http_handler.erl). A http request will be converted to a request using `rclref_client` module. Then the response will be converted to a JSON format using the jsx library and sent back to the client.
+The handler for http request is defined in [`rclref_http_handler`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_http_handler.erl). A http request will be converted to a request using `rclref_client` module. Then the response will be converted to a JSON format using the jsx library and sent back to the client.
 
 ```erlang
 -module(rclref_http_handler).

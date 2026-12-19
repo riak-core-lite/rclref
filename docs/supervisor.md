@@ -3,7 +3,7 @@
 This page provides an overview of how supervisors are implemented in rclref.
 
 !!! Warning
-    Please check out the [repository](https://github.com/wattlebirdaz/rclref) for the latest code.
+    Please check out the [repository](https://github.com/riak-core-lite/rclref) for the latest code.
 
 
 ```plantuml
@@ -55,7 +55,7 @@ Since there are 3 coordinators, there are 3 supervisors as well.
 | `rclref_get_statem.erl`      | `rclref_get_statem_sup.erl`   |
 | `riak_core_coverage_fsm.erl` | `rclref_coverage_fsm_sup.erl` |
 
-There is also another supervisor that supervises these supervisors. These supevisors are activated on starting up the application by this supervisor. This is defined in [`rclref_sup.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_sup.erl).
+There is also another supervisor that supervises these supervisors. These supevisors are activated on starting up the application by this supervisor. This is defined in [`rclref_sup.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_sup.erl).
 
 ```erlang
 -module(rclref_sup).
@@ -104,7 +104,7 @@ init(_Args) ->
 
 ## put supervisor
 
-A put supervisor is defined in [`rclref_put_statem_sup.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_put_statem_sup.erl). 
+A put supervisor is defined in [`rclref_put_statem_sup.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_put_statem_sup.erl). 
 
 ```erlang
 -module(rclref_put_statem_sup).
@@ -149,7 +149,7 @@ The important function in the snippet above is the `start_put_statem/1`. This fu
  
 ## get supervisor
 
-A get supervisor is defined in [`rclref_get_statem_sup.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_get_statem_sup.erl)
+A get supervisor is defined in [`rclref_get_statem_sup.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_get_statem_sup.erl)
 
 ```erlang
 -module(rclref_get_statem_sup).
@@ -193,7 +193,7 @@ reqid() ->
  
 ## coverage call supervisor
 
-A coverage call supervisor is defined in [`rclref_coverage_fsm_sup.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_coverage_call_sup.erl)
+A coverage call supervisor is defined in [`rclref_coverage_fsm_sup.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_coverage_call_sup.erl)
 
 ```erlang
 -module(rclref_coverage_fsm_sup).
