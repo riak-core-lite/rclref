@@ -54,7 +54,7 @@ Backend3: rclref_dets_backend.erl
 ```
 
 The main component of rclref is shown in the diagram above.
-When a user commands `rclref_client:get(Key)`, it will start a supervisor which manages a coodinator in `simle one for one` strategy. Then the coordinator will ask the vnodes for the requested data and send it back to the API module once it has collected a certain number of responses. Let's look at how each part of them are implemented from bottom up.
+When a user commands `rclref_client:get(Key)`, the request asks `rclref_get_statem_sup`, started at boot, to spawn a coordinator under a `simple_one_for_one` strategy. Then the coordinator will ask the vnodes for the requested data and send it back to the API module once it has collected a certain number of responses. Let's look at how each part of them are implemented from bottom up.
 
 ## Backend
 
@@ -103,7 +103,7 @@ In rclref, three APIs are provided that can be used to put, get and delete an ob
 - UserAPI
 - HttpAPI
 
-It is recommended that the user only use the UserLevelAPI and HttpAPI for manipulating the database. LowLevelAPI should only be used for debugging.
+It is recommended that the user only use the UserAPI and HttpAPI for manipulating the database. LowLevelAPI should only be used for debugging.
 The usage of UserAPI and HttpAPI is provided [here](usage.md).
 
 ### LowLevelAPI
