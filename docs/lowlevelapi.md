@@ -118,7 +118,7 @@ The snippet above shows how to use the Low Level API in a `n_val=3`, `r_val=1`, 
 It first creates a riak_object with  Key=<<"dog">>, Value=<<"cat">> and then store it to the backend. This actually stores three copies of the object because `n_val=3` but it only confirms one of the stores because `w_val=1`, thus the return value only contain 1 set of the riak_object.
 On storing, it will increment the vector clock map. You can see it in the second value of the r_content tuple of the return value.
 On get, it will return one set of value because `r_val=1`.
-Delete operation is internally convered to a put operation of of a tombstone: Key=<<"dog">>, Value=<<"undefined">>, thus the vector clock is incremented again.
+Delete operation is internally convered to a put operation of of a tombstone: Key=<<"dog">>, Value=`undefined` (the atom), thus the vector clock is incremented again.
 A tombstone in the backend will not be detected by the get operation. Thus a get will return error not_found.
 However, coverage requests such as list_all_objects, list_unique_keys, list_all_keys will detect the tombstones in the backend.
 Tombstones will be deleted from the backend by reap_tombs. This function should only be used when the connection between nodes are stable.
