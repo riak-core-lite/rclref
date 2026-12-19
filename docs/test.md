@@ -5,7 +5,7 @@ This page provides an overview of how to test distributed application in Erlang.
 In rclref, Common Test (CT) is used for integrated testing.
 This post explains how to use CT for distributed applications assuming that the reader already knows how to use CT in a single node environment. The issue in testing distributed application in Erlang often relies on how to spawn multiple Erlang nodes from CT and how to manage their logs. The Goal of this post is to be able to test distirbuted Erlang application using `rebar3` and understand how to organize the logs of several distributed nodes.
 
-The following is a snippet from [client_SUITE.erl](https://github.com/wattlebirdaz/rclref/blob/master/test/single_node/client_SUITE.erl) in rclref repository.
+The following is a snippet from [client_SUITE.erl](https://github.com/riak-core-lite/rclref/blob/master/test/single_node/client_SUITE.erl) in rclref repository.
 
 
 ```erlang
@@ -59,7 +59,7 @@ The `init_per_suite/1` will start an applicaiotn with nodename "node1" on port 3
 `put_get_delete_test/1` is a basic test storing and deleteing 20 key-values to the slave node that has just been staretd by `init_per_suite/1`. Note that in order to access the remote node, remote procedure call should be used. For example, putting a key-value in the slave node is done by `ok = rpc:call(Node, rclref_client, put, [Key, Value])`.
 
 
-Now let's see the [node_utls module](https://github.com/wattlebirdaz/rclref/blob/master/test/utils/node_utils.erl)  in more detail.
+Now let's see the [node_utls module](https://github.com/riak-core-lite/rclref/blob/master/test/utils/node_utils.erl)  in more detail.
 
 ```erlang
 -spec set_up_nodes([atom()], [non_neg_integer()], [tuple()]) -> [node()].

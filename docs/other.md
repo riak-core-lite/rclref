@@ -14,7 +14,7 @@ Please read the [wiki](https://en.wikipedia.org/wiki/Vector_clock) if you don't 
 When a client on node1 requests to put a new key-value in the database, a vector clock `[{node1, 1}]` will be created and stored together with the value.
 Then if another client on node2 requests to put a value on the same key, the vector clock will be updated to `[{node1, 1}, {node2, 1}]` and stored together with the new value.
 
-These vector clock operations are implemeted in the [`rclref_object.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_object.erl) module using the [vector clock library](https://github.com/AntidoteDB/vectorclock).
+These vector clock operations are implemeted in the [`rclref_object.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_object.erl) module using the [vector clock library](https://github.com/AntidoteDB/vectorclock).
 
 ```erlang
 -spec new_vclock() -> vclock().
@@ -33,7 +33,7 @@ increment_vclock(Node, VClock) ->
 
 It is not always the case, however, that there is an order between two vector clocks. For example, `[{node1, 2}, {node2, 1}]` and `[{node1, 1}, {node2, 2}]` have no orders between them.  When updates happen concurrently, there is no causality between the two. On such occastion, it is necessary to have a strategy to merge two objects or a heuristic to select one from them or a strategy for not dealing with the conflict i.e. simply return two different values so that the client can resolve the conflict. 
 
-In rclref, no heuristics were implemented for selecting the value on concurrent updates. For simplicity, when concurrent updates happen, it just chooses either of the values. This is implemented in the merge function in [`rclref_object.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_object.erl) module.
+In rclref, no heuristics were implemented for selecting the value on concurrent updates. For simplicity, when concurrent updates happen, it just chooses either of the values. This is implemented in the merge function in [`rclref_object.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_object.erl) module.
 
 ```erlang
 -spec merge([riak_object()]) -> riak_object().

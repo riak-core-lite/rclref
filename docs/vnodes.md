@@ -1,12 +1,12 @@
 # Vnodes
 
-This page will explain how to implement the vnode module, [rclref_vnode.erl](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_vnode.erl) in detail.
+This page will explain how to implement the vnode module, [rclref_vnode.erl](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_vnode.erl) in detail.
 
 !!! Warning
-    Please check out the [repository](https://github.com/wattlebirdaz/rclref) for the latest code.
+    Please check out the [repository](https://github.com/riak-core-lite/rclref) for the latest code.
 
 All commands requested by the user will eventually become commands to the vnode sent from the coordiantor. 
-Commands to the vnode will be handled by `handle_command` function in the vnode module, which is  [rclref_vnode.erl](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_vnode.erl) in rclref. Let's look at how they are implemented for each request.
+Commands to the vnode will be handled by `handle_command` function in the vnode module, which is  [rclref_vnode.erl](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_vnode.erl) in rclref. Let's look at how they are implemented for each request.
 
 ```plantuml
 title rclref_client:get(Key)
@@ -75,7 +75,7 @@ On initialization, it choose the backend module by reading the configuration and
 ## put
 
 A put request from the client will be converted to `{kv_put_request, RObj, Pid, Node}` by the coordinator.
-RObj stands for riak_object and this is a wrapper that wraps the basic components of the key-value object which is defined in [riak_object.erl](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_object.erl).
+RObj stands for riak_object and this is a wrapper that wraps the basic components of the key-value object which is defined in [riak_object.erl](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_object.erl).
 
 ```erlang
 -record(r_content, {value :: value(), vclock = vectorclock:new() :: vclock()}).
@@ -197,7 +197,7 @@ If the get errored or the key was not_found, `rclref_get_statem:result_of_get(Pi
 
 ## delete
 
-A delete request form the client is acutally converted to a put request with Key=Key, Value=undefined by the LowLevelAPI ([rclref.erl](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref.erl)).
+A delete request form the client is acutally converted to a put request with Key=Key, Value=undefined by the LowLevelAPI ([rclref.erl](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref.erl)).
 This means that the key is not completely deleted from the backend after the delete request. The reason why it is implemeted this way is to have better fault tolerancy. See the vector clock section in the [other](other.md)' page.
 A key-value with undefined value is called a tombstone.
 
@@ -284,7 +284,7 @@ Coverage calls are used for operations that involve the entire key space. For su
 - list_unique_objects
 - list_all_objects
 
-In order to implement coverage calls, what we need to do first is to migrate [`riak_core_coverage_fsm.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/riak_core_coverage_fsm.erl) and [`riak_core_coverage_plan`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/riak_core_coverage_plan.erl) to our repository is needed at the moment. These modules come from the `riak_core` project because they are currently omitted from `riak_core_lite`. They are planned to be added to the `riak_core_lite_util` repository after updating the fsm to gen_statem.
+In order to implement coverage calls, what we need to do first is to migrate [`riak_core_coverage_fsm.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/riak_core_coverage_fsm.erl) and [`riak_core_coverage_plan`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/riak_core_coverage_plan.erl) to our repository is needed at the moment. These modules come from the `riak_core` project because they are currently omitted from `riak_core_lite`. They are planned to be added to the `riak_core_lite_util` repository after updating the fsm to gen_statem.
 
 The handler for coverage calls are implemented in the following way.
 

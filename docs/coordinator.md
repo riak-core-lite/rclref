@@ -1,7 +1,7 @@
 # Coordinator
 
 !!! Warning
-    Please check out the [repository](https://github.com/wattlebirdaz/rclref) for the latest code.
+    Please check out the [repository](https://github.com/riak-core-lite/rclref) for the latest code.
 
 This page provides an overview of how coordinators are implemented in rclref.
 
@@ -76,7 +76,7 @@ There are 3 coordinators in rclref: `rclref_put_statem.erl`, `rclref_get_statem.
 
 ### put coordinator
 
-A put coordinator is in [`rclref_put_statem.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_put_statem.erl).
+A put coordinator is in [`rclref_put_statem.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_put_statem.erl).
 This is implemented using gen_statem behaviour with 1 main state, which is waiting.
 
 On initialize, it will send the put request to N vnodes.
@@ -147,7 +147,7 @@ waiting(_EventType, _EventContent, State = #state{}) ->
 
 ### get coordinator
 
-A get coordinator is in [`rclref_get_statem`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_get_statem.erl).
+A get coordinator is in [`rclref_get_statem`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_get_statem.erl).
 It is also implemented using gen_statem behaviour which has two main states, waiting and finalize.
 
 On initialize, the get coordinator will send the get requests to N vnodes.

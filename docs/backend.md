@@ -1,7 +1,7 @@
 # Backend
 
 !!! Warning
-    Please check out the [repository](https://github.com/wattlebirdaz/rclref) for the latest code.
+    Please check out the [repository](https://github.com/riak-core-lite/rclref) for the latest code.
 
 As shown in the diagram, each vnode will have their own backend to store the key-value.
 
@@ -46,7 +46,7 @@ Backend3: rclref_dets_backend.erl
 
 ## Backend Behaviour
 
-In order to make a generic backend that can support storages engines like `ets` or `dets` or even other modules depending on the user's preference, we will first implement a backend behaviour called [`rclref_backend.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_backend.erl). In this module, we will declare functions that are essential for a backend to work.
+In order to make a generic backend that can support storages engines like `ets` or `dets` or even other modules depending on the user's preference, we will first implement a backend behaviour called [`rclref_backend.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_backend.erl). In this module, we will declare functions that are essential for a backend to work.
 
 ```erlang
 -module(rclref_backend).
@@ -80,7 +80,7 @@ In order to make a generic backend that can support storages engines like `ets` 
 
 ## ETS backend
 
-After implementing `rclref_backend.erl`, we need to implement an actual backend that utilizes this behaviour. [`rclref_ets_backend.erl`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_ets_backend.erl) is a sample implementation of a backend using Erlang Term Storage (ets).
+After implementing `rclref_backend.erl`, we need to implement an actual backend that utilizes this behaviour. [`rclref_ets_backend.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_ets_backend.erl) is a sample implementation of a backend using Erlang Term Storage (ets).
 
 
 ```erlang
@@ -153,7 +153,7 @@ status(_State = #state{table_id = TableId}) ->
 
 ## DETS backend
 
-Implementation using disk-based term storage (dets) is also provided in [`rclref_dets_backend`](https://github.com/wattlebirdaz/rclref/blob/master/apps/rclref/src/rclref_dets_backend.erl).
+Implementation using disk-based term storage (dets) is also provided in [`rclref_dets_backend`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_dets_backend.erl).
  
 ```erlang
  -module(rclref_dets_backend).
