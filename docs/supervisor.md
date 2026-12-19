@@ -53,7 +53,7 @@ Since there are 3 coordinators, there are 3 supervisors as well.
 | ---------------------------  | ----------------------------- |
 | `rclref_put_statem.erl`      | `rclref_put_statem_sup.erl`   |
 | `rclref_get_statem.erl`      | `rclref_get_statem_sup.erl`   |
-| `riak_core_coverage_fsm.erl` | `rclref_coverage_fsm_sup.erl` |
+| `rclref_coverage_fsm.erl`    | `rclref_coverage_fsm_sup.erl` |
 
 There is also another supervisor that supervises these supervisors. These supevisors are activated on starting up the application by this supervisor. This is defined in [`rclref_sup.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_sup.erl).
 
@@ -193,7 +193,7 @@ reqid() ->
  
 ## coverage call supervisor
 
-A coverage call supervisor is defined in [`rclref_coverage_fsm_sup.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_coverage_call_sup.erl)
+A coverage call supervisor is defined in [`rclref_coverage_fsm_sup.erl`](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_coverage_fsm_sup.erl)
 
 ```erlang
 -module(rclref_coverage_fsm_sup).
