@@ -57,7 +57,7 @@ merge([RObj0, RObj1 | RObjs]) ->
 Tombstone is a key-value which has an undefined value. 
 Tombstone is created when a client request a delete on a Key because delete request is internally converetd into a put request with key=Key, value=undefined. Tombstones are not transparent to the user but you can see them using the coverage calls in LowLevelAPI such as `rclref:list_all_objects()`.
 
-The LowLevelAPI also provides a method to delete the tombstone completely from the backend which is `rclref:reap(Key)`. This function should only be used when the connection between nodes is stable otherwise the deleted value might resurrect.
+The LowLevelAPI also provides a method to delete the tombstone completely from the backend which is `rclref:reap_tombs(Key)`. This function should only be used when the connection between nodes is stable otherwise the deleted value might resurrect.
 
 
 ## How to use riak_core instead of riak_core_lite?
