@@ -1,5 +1,8 @@
 # How to benchmark riak_core_lite application?
 
+!!! Note
+    This page describes rcl_bench and rclref as of 2020. rcl_bench has changed since: settings such as mode, duration and operations are now callbacks of the `rcl_bench_driver` behaviour (see its `examples/`), and the R scripts moved to `priv/`. rclref now listens on port 9180 (`config/sys.config`).
+
 ## How to configure rcl_bench?
 
 rcl_bench is a benchmarking tools for key-value store application.
@@ -70,9 +73,9 @@ The important part in the snippet above is the operations tuple.
 
 ```
 
-Associated mix is the weight of the operations. This means that on average, it will execute `get_own_puts` 3/15, `put` 10/15, `get` 2/15. The contents of the operations are implemented in the `rcl_bench_dirver.erl` module.
+Associated mix is the weight of the operations. This means that on average, it will execute `get_own_puts` 3/15, `put` 10/15, `get` 2/15. The contents of the operations are implemented in the `rcl_bench_driver.erl` module.
 
-- Implement more operations in rcl_bench_dirver.erl
+- Implement more operations in rcl_bench_driver.erl
 
 If new operations are added and you want to benchmark them, you need to add it in the `sys.config` as well.
 For testing rclref, the following operations are implemented.
