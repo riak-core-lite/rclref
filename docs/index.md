@@ -28,7 +28,7 @@ Updated version of the code is [here](https://github.com/wattlebirdaz/rclref).
 - Use CRDTs for merging the replicated values.
 
 # Development languages and tools
-The code is fully written in Erlang OTP >= 22.
+The code is fully written in Erlang OTP >= 27.
 
 # License
 rclref is released under Apache License, Version 2.0
