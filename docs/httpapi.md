@@ -21,17 +21,19 @@ setup_http_api() ->
     HttpAcceptors = rclref_config:http_acceptors(),
     HttpMaxConnections = rclref_config:http_max_connections(),
 
-    logger:info("Starting HTTP API at port ~p", [HttpPort]),
+    logger:notice("Starting HTTP API at port ~p", [HttpPort]),
 
     {ok, _} =
         cowboy:start_clear(rclref_http_listener,
-                           [{port, HttpPort},
-                            {num_acceptors, HttpAcceptors},
-                            {max_connections, HttpMaxConnections}],
+                           #{socket_opts => [{port, HttpPort}],
+                              num_acceptors => HttpAcceptors,
+                              max_connections => HttpMaxConnections},
                            #{env => #{dispatch => Dispatch}}),
 
     ok.
 ```
+
+The port is `http_port` in `config/sys.config` (9180; 8180, 8280 and 8380 for the dev1-3 releases).
 
 
 ## Writing the handler
