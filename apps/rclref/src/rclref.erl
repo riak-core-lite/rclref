@@ -71,7 +71,7 @@ delete(Key) ->
     % keep it as a tombstone
     delete(Key, []).
 
--spec delete(riak_obejct:key(), Options :: [term()]) ->
+-spec delete(rclref_object:key(), Options :: [term()]) ->
                 {ok, [rclref_object:riak_object()]} |
                 {{ok, [rclref_object:riak_object()]}, {error, [rclref_object:vnode_error()]}} |
                 {error, timeout}.

@@ -23,7 +23,7 @@
          num_ok = 0 :: non_neg_integer(),
          num_vnode_error = 0 :: non_neg_integer(),
          vnode_errors = [] :: [rclref_object:vnode_error()],
-         riak_objects = [] :: [rclref_object:riak_obejct()],
+         riak_objects = [] :: [rclref_object:riak_object()],
          undefined_objects = [] :: [rclref_object:riak_object()]}).
 
 -spec start_link([term()]) -> {ok, pid()}.
