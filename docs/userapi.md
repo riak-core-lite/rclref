@@ -29,16 +29,16 @@ This module provides basic funcitons for reading data from and storing data into
 
 # put(Key, Value)
 
-    -spec put(rclref_object:key(), rclref_object:value()) -> ok | {error, timeout} | {error, partial} |  {error, term()}.
+    -spec put(rclref_object:key(), rclref_object:value()) -> ok | {error, timeout} | {error, partial} | {error, [term()]}.
 
-This is equal to `rclref_put(Key, Value, [])`
+This is equal to `put(Key, Value, [])`.
 
 
 <a id="org6c12821"></a>
 
 # put(Key, Value, Options)
 
-    -spec put(rclref_object:key(), rclref_object:value(), [term()]) -> ok | {error, timeout} | {error, partial} | {error, term()}.
+    -spec put(rclref_object:key(), rclref_object:value(), [term()]) -> ok | {error, timeout} | {error, partial} | {error, [term()]}.
 
 store a Key-Value in N vnodes. When W vnodes respond with ok or more than N-W number of vnodes respond with an error, this function will return. If neither of these is satisified within TIMEOUT_PUT, then this function will return {error, timeout}
 
@@ -47,28 +47,27 @@ store a Key-Value in N vnodes. When W vnodes respond with ok or more than N-W nu
   - Returns `{error, [Reason]}` when no vnodes respond with ok and more than N-W vnodes respond with an error.  `[Reason]` is a list that contains error reasons of N-W+1 vnodes.
   - Returns `{error, timeout}` when neither of these above are satisfied within TIMEOUT_PUT milliseconds.
 
+Options: `{timeout, Ms}`, `{n_val, N}` and `{w_val, W}`. Defaults come from `config/sys.config` (n_val 3, w_val 1).
+
 
 <a id="org382c11b"></a>
 
 # get(Key)
 
-    -spec get(rclref_object:key()) -> {ok, [rclref_object:value()]} | {error, timeout} | {error, partial} | {error, not_found} | {error, term()}.
+    -spec get(rclref_object:key()) -> {ok, [rclref_object:value()]} | {error, timeout} | {error, partial} | {error, not_found} | {error, [term()]}.
 
 
-This is equal to `get(Key, Value, Options)`.
+This is equal to `get(Key, [])`.
 
 <a id="orga550d0d"></a>
 
 # get(Key, Options)
 
-    -spec get(rclref_object:key(), [term()]) -> {ok, [rclref_object:value()]} | {error, timeout} | {error, partial} | {error, not_found} | {error, term()}.
+    -spec get(rclref_object:key(), [term()]) -> {ok, [rclref_object:value()]} | {error, timeout} | {error, partial} | {error, not_found} | {error, [term()]}.
 
 get a Key-Value from N vnodes. When R number of vnodes respond with ok or more than N-R number of vnodes respond with an error, this fucntion will return. If neither of these is satisified with TIMEOUT_GET, then this function will return {error, timeout}
 
 On get, response from a vnode will be the either of `{ok, RObj}`,`{error, not_found}` , `{error, Reason}`  
-
-<a id="orgefd1cd5"></a>
-
 
 - Returns `{ok, [Value]}` when R vnodes respond with a value.   `[Value]` is a list that contains values from R vnodes.
 - Returns `{error, partial}` when at least one of the vnodes (but not more than or equal to R vnodes) responds with a value before getting errors from more than N-R vnodes.
@@ -76,11 +75,13 @@ On get, response from a vnode will be the either of `{ok, RObj}`,`{error, not_fo
 - Returns `{error, [Reason]}` when no vnodes respond with a value and more than N-R vnodes respond with a error which are not all not_found. `[Reason]` is a list that contains error reasons of N-R+1 vnodes.
 - Returns `{error, timeout}` when neither of these above is satisified within TIMEOUT_GET milliseconds.
 
+Options: `{timeout, Ms}`, `{n_val, N}` and `{r_val, R}`. Defaults come from `config/sys.config` (n_val 3, r_val 1), so `get(Key)` returns one value and `get(Key, [{r_val, 3}])` returns three.
+
 <a id="org0e2e4db"></a>
 
 # delete(Key)
 
-    -spec delete(rclref_object:key()) -> ok | {error, timeout} | {error, partial} | {error, term()}.
+    -spec delete(rclref_object:key()) -> ok | {error, timeout} | {error, partial} | {error, [term()]}.
 
 This is equal to `delete(Key, [])`.
 
@@ -89,11 +90,11 @@ This is equal to `delete(Key, [])`.
 
 # delete(Key, Options)
 
-    -spec delete(rclref_object:key(), [term()]) -> ok | {error, timeout} | {error, partial} | {error, term()}.
+    -spec delete(rclref_object:key(), [term()]) -> ok | {error, timeout} | {error, partial} | {error, [term()]}.
 
 This is equal to `put(Key, undefined, Options)`.
 Note that this will not delete the Key from the backend, however `rclref_client:get(Key)` will return `{error, not_found}` after calling this function.
-The reason why this is implemeted this way is explained in the [TODO] section.
+The reason why this is implemeted this way is explained in [How are vector clocks implemented?](other.md#how-are-vector-clocks-implemented).
 A Key-Value with an undefined value is called a tombstone.
 
 
