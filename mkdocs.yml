@@ -1,4 +1,5 @@
 site_name: rclref
+repo_url: https://github.com/riak-core-lite/rclref
 nav:
   - 'Home': 'index.md'
   - 'How to setup a riak_core_lite application?': 'setup.md'
@@ -21,15 +22,5 @@ markdown_extensions:
       linenums: true
       use_pygments: true
   - plantuml_markdown:
-      server: http://www.plantuml.com/plantuml
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_div_format
-          
-extra_css:
-  - https://unpkg.com/mermaid@8.0.0/dist/mermaid.css
-
-extra_javascript:
-  - https://unpkg.com/mermaid@8.0.0/dist/mermaid.min.js
+      server: https://www.plantuml.com/plantuml
+  - pymdownx.superfences
