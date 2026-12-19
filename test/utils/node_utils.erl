@@ -23,13 +23,8 @@ start_node(Name, Port, Config) ->
     {ok, Cwd} = file:get_cwd(),
     % RclrefFolder is .../rclref/_build/test
     _RclrefFolder = filename:dirname(filename:dirname(Cwd)),
-    NodeConfig =
-        [{init_timeout, 3000},
-         {startup_timeout, 3000},
-         {monitor_master, true},
-         {startup_functions, [{code, set_path, [CodePath]}]}],
 
-    case ct_slave:start(Name, NodeConfig) of
+    case start_peer(Name, CodePath) of
       {ok, Node} ->
           % Load application to allow configuring the environment before starting
           ok = rpc:call(Node, application, load, [riak_core]),
@@ -94,10 +89,42 @@ start_node(Name, Port, Config) ->
           {ready, Node};
       {error, Reason, Node} ->
           ct:pal("Error starting node ~p, reason ~p, will retry", [Node, Reason]),
-          ct_slave:stop(Name),
-          time_utils:wait_until_offline(Node),
+          stop_node(Node),
           start_node(Name, Port, Config)
     end.
+
+%% Start a peer node on the same host as the test node, mimicking the
+%% return values of the former ct_slave:start/2.
+-spec start_peer(atom(), [file:filename()]) ->
+                    {ok, node()} | {error, already_started | term(), node()}.
+start_peer(Name, CodePath) ->
+    [_, Host] = string:split(atom_to_list(node()), "@"),
+    Node = list_to_atom(atom_to_list(Name) ++ "@" ++ Host),
+    case net_adm:ping(Node) of
+      pong ->
+          {error, already_started, Node};
+      pang ->
+          try peer:start(#{name => Name,
+                           host => Host,
+                           longnames => net_kernel:longnames(),
+                           args => ["-setcookie", atom_to_list(erlang:get_cookie())],
+                           wait_boot => 30000})
+          of
+            {ok, _Peer, Node} ->
+                true = rpc:call(Node, code, set_path, [CodePath]),
+                {ok, Node};
+            {error, Reason} ->
+                {error, Reason, Node}
+          catch
+            _:Reason ->
+                {error, Reason, Node}
+          end
+    end.
+
+-spec stop_node(node()) -> any().
+stop_node(Node) ->
+    rpc:call(Node, erlang, halt, []),
+    time_utils:wait_until_offline(Node).
 
 -spec kill_and_restart_nodes([node()], [non_neg_integer()], [tuple()]) -> [node()].
 kill_and_restart_nodes(NodeList, Ports, Config) ->
@@ -108,12 +135,8 @@ kill_and_restart_nodes(NodeList, Ports, Config) ->
 -spec kill_nodes([node()]) -> [node()].
 kill_nodes(NodeList) ->
     lists:map(fun (Node) ->
-                      case ct_slave:stop(get_node_name(Node)) of
-                        {ok, Name} ->
-                            Name;
-                        {error, not_started, Name} ->
-                            Name
-                      end
+                      stop_node(Node),
+                      Node
               end,
               NodeList).
 
@@ -122,8 +145,8 @@ brutal_kill_nodes(NodeList) ->
     lists:map(fun (Node) ->
                       ct:pal("Killing node ~p", [Node]),
                       OSPidToKill = rpc:call(Node, os, getpid, []),
-                      ct_slave:stop(get_node_name(Node)),
                       rpc:cast(Node, os, cmd, [io_lib:format("kill -15 ~s", [OSPidToKill])]),
+                      time_utils:wait_until_offline(Node),
                       Node
               end,
               NodeList).
