@@ -2,7 +2,7 @@ rclref
 ===========
 
 A reference implementation of a distributed key-value store using riak_core_lite.
-More information on this project is provided `here <https://wattlebirdaz.github.io/rclref>`_.
+More information on this project is provided `here <https://github.com/riak-core-lite/rclref/tree/master/docs>`_.
 
 Requirements
 ------------
@@ -59,7 +59,7 @@ Erlang interface (n_val = 3, r_val = 1, w_val = 1, see ``config/sys.config``)
 
 More information:
 
-* `rclref development site <https://wattlebirdaz.github.io/rclref>`_
+* `rclref documentation <https://github.com/riak-core-lite/rclref/tree/master/docs>`_
 * `Getting Started Guide <https://riak-core-lite.github.io/blog/pages/getting-started/>`_
 * `Riak Core Lite Site <https://riak-core-lite.github.io/>`_
 
