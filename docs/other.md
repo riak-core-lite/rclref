@@ -4,7 +4,7 @@ This page provides information on stuff that has not been explained in other pag
 
 ## How to configure rclref?
 
-Configuring rclref is done in mostly in `rclref.app.src`. Environemntal values are defined in this module.
+Defaults are defined in `rclref.app.src`. The release overrides them in `config/sys.config` (and `config/sys_dev1-3.config` for the dev releases): n_val 3, r_val 1, w_val 1, storage_backend ets, http_port 9180 (8080 is only the app.src fallback).
 In order to check bugs in the config as earily as possible, environmental values are read using the `rclref_config` module.
 
 ## How are vector clocks implemented?
