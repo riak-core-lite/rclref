@@ -75,7 +75,7 @@ On initialization, it choose the backend module by reading the configuration and
 ## put
 
 A put request from the client will be converted to `{kv_put_request, RObj, Pid, Node}` by the coordinator.
-RObj stands for riak_object and this is a wrapper that wraps the basic components of the key-value object which is defined in [riak_object.erl](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_object.erl).
+RObj stands for riak_object and this is a wrapper that wraps the basic components of the key-value object which is defined in [rclref_object.erl](https://github.com/riak-core-lite/rclref/blob/master/apps/rclref/src/rclref_object.erl).
 
 ```erlang
 -record(r_content, {value :: value(), vclock = vectorclock:new() :: vclock()}).
