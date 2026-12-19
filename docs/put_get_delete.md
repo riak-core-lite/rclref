@@ -116,7 +116,7 @@ LowLevelAPI is provided by `rclref.erl` module. This API should only be used in 
 
 In addition, some queries are exclusive to this module such as
 
-- reap
+- reap_tombs
 - list_all_keys
 - list_all_objects
 
