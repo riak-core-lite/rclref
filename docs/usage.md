@@ -91,37 +91,46 @@ Get a Key-Value with key = dog
 
 ```erlang
 (rclref@127.0.0.1)3> rclref_client:get(<<"dog">>).
+{ok,[<<"cat">>]}
+```
+
+With the default `r_val` of 1 one value comes back. Ask for more replicas with an option:
+
+```erlang
+(rclref@127.0.0.1)4> rclref_client:get(<<"dog">>, [{r_val, 3}]).
 {ok,[<<"cat">>,<<"cat">>,<<"cat">>]}
 ```
 
 List all keys
 
 ```erlang
-(rclref@127.0.0.1)4> rclref_client:list_keys().
+(rclref@127.0.0.1)5> rclref_client:list_keys().
 {ok,[<<"dog">>]}
 ```
 
 Delete a Key-Value with key = dog. (Internally, this will not delete the value but leave it as a tombstone)
 
 ```erlang
-(rclref@127.0.0.1)5> rclref_client:delete(<<"dog">>).
+(rclref@127.0.0.1)6> rclref_client:delete(<<"dog">>).
 ok
 ```
 
 Get a Key-Value with key = dog. Note that tombstones are not observable.
 
 ```erlang
-(rclref@127.0.0.1)6> rclref_client:get(<<"dog">>).
+(rclref@127.0.0.1)7> rclref_client:get(<<"dog">>).
 {error,not_found}
 ```
 
 
 ## HttpAPI
 
+The release listens on port 9180 (`http_port` in `config/sys.config`; 8180, 8280 and 8380 for the dev1-3 releases).
+
 Get a Key-Value with key = dog
 
 ```sh
-| => curl -X GET http://localhost:8080/rclref/dog
+| => curl -X GET http://localhost:9180/rclref/dog
 {
   "error": {
     "code": 404,
@@ -133,7 +142,7 @@ Get a Key-Value with key = dog
 Store a Key-Value with key = dog, value = cat
 
 ```sh
-| => curl -X POST http://localhost:8080/rclref/dog -d 'cat'
+| => curl -X POST http://localhost:9180/rclref/dog -d 'cat'
 {
   "ok": {
     "code": 200
@@ -144,13 +153,11 @@ Store a Key-Value with key = dog, value = cat
 Get a Key-Value with key = dog
 
 ```sh
-| => curl -X GET http://localhost:8080/rclref/dog
+| => curl -X GET http://localhost:9180/rclref/dog
 {
   "ok": {
     "code": 200,
     "values": [
-      "cat",
-      "cat",
       "cat"
     ]
   }
@@ -160,7 +167,7 @@ Get a Key-Value with key = dog
 Delete a Key-Value with key = dog. (Internally, this will not delete the value but leave it as a tombstone)
 
 ```sh
-| => curl -X DELETE http://localhost:8080/rclref/dog
+| => curl -X DELETE http://localhost:9180/rclref/dog
 {
   "ok": {
     "code": 200
@@ -171,7 +178,7 @@ Delete a Key-Value with key = dog. (Internally, this will not delete the value b
 Get a Key-Value with key = dog. Note that tombstones are not observable.
 
 ```sh
-| => curl -X GET http://localhost:8080/rclref/dog
+| => curl -X GET http://localhost:9180/rclref/dog
 {
   "error": {
     "code": 404,
