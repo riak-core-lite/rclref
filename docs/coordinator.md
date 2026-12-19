@@ -83,7 +83,7 @@ On initialize, it will send the put request to N vnodes.
 Then in the waiting state, it will wait for either of the condition holds.
 
 - W vnodes respond with ok
-- N-W vnodes respond with errror
+- more than N-W vnodes respond with an error
 
 
 ```erlang
@@ -154,11 +154,11 @@ On initialize, the get coordinator will send the get requests to N vnodes.
 Then in the waiting state, it wait until either of the conditions holds.
 
 - R vnodes respond with a valid value
-- N-R vnodes respond with an error
+- more than N-R vnodes respond with an error (a tombstone counts as `not_found`)
 
 
 After the waiting state, it will transit to the finalize state where it repairs the values of the vnodes with broken data.
-In transit state, the get coordinator will first wait for N vnodes to respond and then compute the latest value using the vector clocks of the valid values it has received.
+In the finalize state, the get coordinator will first wait for all N vnodes to respond (or at most 10 seconds) and then compute the latest value using the vector clocks of the valid values it has received.
 Then, it will send this latest value to the vnodes which did not respond with a valid value.
 This is called **read_repair** and you can read more about it [here](https://docs.riak.com/riak/kv/2.2.3/learn/concepts/replication.1.html#read-repair).
 
