@@ -293,6 +293,10 @@ handle_info({_ReqId, {ok, _Pid}}, StateName, StateData = #state{timeout = Timeou
     %% did not start up within the timeout. Just ignore
     %% the message and move on.
     {next_state, StateName, StateData, Timeout};
+handle_info({'$gen_cast', Event}, StateName, StateData) ->
+    %% Since riak_core_lite 0.11 vnode replies to {fsm, _, _} senders
+    %% arrive as gen_statem casts instead of gen_fsm events.
+    ?MODULE:StateName(Event, StateData);
 handle_info(_Info, _StateName, StateData) ->
     {stop, badmsg, StateData}.
 
