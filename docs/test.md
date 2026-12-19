@@ -5,6 +5,8 @@ This page provides an overview of how to test distributed application in Erlang.
 In rclref, Common Test (CT) is used for integrated testing.
 This post explains how to use CT for distributed applications assuming that the reader already knows how to use CT in a single node environment. The issue in testing distributed application in Erlang often relies on how to spawn multiple Erlang nodes from CT and how to manage their logs. The Goal of this post is to be able to test distirbuted Erlang application using `rebar3` and understand how to organize the logs of several distributed nodes.
 
+Run the suites with `make ct`, which calls `rebar3 ct --name test@127.0.0.1`. The test node needs a long name and a running `epmd` (CI runs `epmd -daemon` first). The peer nodes get the same host part as the test node.
+
 The following is a snippet from [client_SUITE.erl](https://github.com/riak-core-lite/rclref/blob/master/test/single_node/client_SUITE.erl) in rclref repository.
 
 
@@ -55,8 +57,8 @@ put_get_delete_test(Config) ->
     ok.
 ```
 
-The `init_per_suite/1` will start an applicaiotn with nodename "node1" on port 30400 by calling `node_utils:set_upnodes(Names, Ports, [{module, ?MODULE}])`. Internally, the node_util module basically spawns a slave node with `ct_slave:start/2` and configures environmental variales. CT will automatically call `put_get_delete_test/1` after `init_per_suite/1` is called.
-`put_get_delete_test/1` is a basic test storing and deleteing 20 key-values to the slave node that has just been staretd by `init_per_suite/1`. Note that in order to access the remote node, remote procedure call should be used. For example, putting a key-value in the slave node is done by `ok = rpc:call(Node, rclref_client, put, [Key, Value])`.
+The `init_per_suite/1` will start an applicaiotn with nodename "node1" on port 30400 by calling `node_utils:set_upnodes(Names, Ports, [{module, ?MODULE}])`. Internally, the node_util module basically starts a peer node with `peer:start/1` (wrapped in `start_peer/2`) and configures environmental variales. CT will automatically call `put_get_delete_test/1` after `init_per_suite/1` is called.
+`put_get_delete_test/1` is a basic test storing and deleteing 20 key-values to the peer node that has just been staretd by `init_per_suite/1`. Note that in order to access the remote node, remote procedure call should be used. For example, putting a key-value in the peer node is done by `ok = rpc:call(Node, rclref_client, put, [Key, Value])`.
 
 
 Now let's see the [node_utls module](https://github.com/riak-core-lite/rclref/blob/master/test/utils/node_utils.erl)  in more detail.
@@ -75,7 +77,7 @@ set_up_nodes(Names, Ports, Config) ->
 
 ```
 As shown in the snippet above, a node is spawned by `node_utls:start_node/3`.
-The function `node_utils:pmap/2` is an asynchronous map fuction which is used to start multiple slave nodes asynchronously.
+The function `node_utils:pmap/2` is an asynchronous map fuction which is used to start multiple peer nodes asynchronously.
 
 ```erlang
 -spec start_node(atom(), non_neg_integer(), [tuple()]) ->
@@ -86,13 +88,8 @@ start_node(Name, Port, Config) ->
     {ok, Cwd} = file:get_cwd(),
     % RclrefFolder is .../rclref/_build/test
     _RclrefFolder = filename:dirname(filename:dirname(Cwd)),
-    NodeConfig =
-        [{init_timeout, 3000},
-         {startup_timeout, 3000},
-         {monitor_master, true},
-         {startup_functions, [{code, set_path, [CodePath]}]}],
 
-    case ct_slave:start(Name, NodeConfig) of
+    case start_peer(Name, CodePath) of
       {ok, Node} ->
           % Load application to allow configuring the environment before starting
           ok = rpc:call(Node, application, load, [riak_core]),
@@ -157,14 +154,46 @@ start_node(Name, Port, Config) ->
           {ready, Node};
       {error, Reason, Node} ->
           ct:pal("Error starting node ~p, reason ~p, will retry", [Node, Reason]),
-          ct_slave:stop(Name),
-          time_utils:wait_until_offline(Node),
+          stop_node(Node),
           start_node(Name, Port, Config)
     end.
+
+%% Start a peer node on the same host as the test node, mimicking the
+%% return values of the former ct_slave:start/2.
+-spec start_peer(atom(), [file:filename()]) ->
+                    {ok, node()} | {error, already_started | term(), node()}.
+start_peer(Name, CodePath) ->
+    [_, Host] = string:split(atom_to_list(node()), "@"),
+    Node = list_to_atom(atom_to_list(Name) ++ "@" ++ Host),
+    case net_adm:ping(Node) of
+      pong ->
+          {error, already_started, Node};
+      pang ->
+          try peer:start(#{name => Name,
+                           host => Host,
+                           longnames => net_kernel:longnames(),
+                           args => ["-setcookie", atom_to_list(erlang:get_cookie())],
+                           wait_boot => 30000})
+          of
+            {ok, _Peer, Node} ->
+                true = rpc:call(Node, code, set_path, [CodePath]),
+                {ok, Node};
+            {error, Reason} ->
+                {error, Reason, Node}
+          catch
+            _:Reason ->
+                {error, Reason, Node}
+          end
+    end.
+
+-spec stop_node(node()) -> any().
+stop_node(Node) ->
+    rpc:call(Node, erlang, halt, []),
+    time_utils:wait_until_offline(Node).
 ```
 
 `start_node/3` is the main fuction for starting up the nodes.
-As soon as the slave node has started by using `ct_slave:start/2`, it is loading the applicaiton by rpc calls, such as `ok = rpc:call(Node, application, load, [riak_core])` and `ok = rpc:call(Node, application, load, [rclref])`. Once these are called, you can update the environment vairbales from the default values with `rpc:call(Node, appcliation, set_env, [...])`. In rclref, setting environmental values such as where to store the riak_core related data and which port is used for handoff and http communication are managed this way. 
+As soon as the peer node has started, it is loading the applicaiton by rpc calls, such as `ok = rpc:call(Node, application, load, [riak_core])` and `ok = rpc:call(Node, application, load, [rclref])`. Once these are called, you can update the environment vairbales from the default values with `rpc:call(Node, appcliation, set_env, [...])`. In rclref, setting environmental values such as where to store the riak_core related data and which port is used for handoff and http communication are managed this way. 
 
 ```erlang
           % Logging Configuration
@@ -176,7 +205,7 @@ The snippet above is for setting up the logging environment. `LogRoot` is the lo
 
 ```shell
 |-- handoff_SUITE
-|   |-- node1@localhost
+|   |-- node1@127.0.0.1
 |   |   |-- data
 |   |   |   `-- ring
 |   |   |       |-- riak_core_ring.default.20200817183651
@@ -187,7 +216,7 @@ The snippet above is for setting up the logging environment. `LogRoot` is the lo
 |   |       |-- info.log
 |   |       |-- notice.log
 |   |       `-- warning.log
-|   `-- node2@localhost
+|   `-- node2@127.0.0.1
 |       |-- data
 |       |   `-- ring
 |       |       |-- riak_core_ring.default.20200817183650
